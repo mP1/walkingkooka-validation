@@ -80,12 +80,15 @@ public final class ValidationChoiceList extends AbstractList<ValidationChoice>
     @Override
     public ValidationChoiceList subList(final int from,
                                         final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceValidationChoices(
-                this.choices.subList(
-                    from,
-                    to
+        return (ValidationChoiceList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceValidationChoices(
+                    this.choices.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

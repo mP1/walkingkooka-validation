@@ -81,12 +81,15 @@ public final class FormFieldList<T extends ValidationReference> extends Abstract
     @Override
     public FormFieldList<T> subList(final int from,
                                     final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceFormFields(
-                this.list.subList(
-                    from,
-                    to
+        return (FormFieldList<T>)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceFormFields(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

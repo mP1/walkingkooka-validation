@@ -82,12 +82,15 @@ public final class ValidationErrorList<T extends ValidationReference> extends Ab
     @Override
     public ValidationErrorList<T> subList(final int from,
                                           final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceValidationErrors(
-                this.errors.subList(
-                    from,
-                    to
+        return (ValidationErrorList<T>)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceValidationErrors(
+                    this.errors.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
