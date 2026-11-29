@@ -90,12 +90,15 @@ public final class ValueTypeList extends AbstractList<ValueType>
     @Override
     public ValueTypeList subList(final int from,
                                  final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceValueTypes(
-                this.list.subList(
-                    from,
-                    to
+        return (ValueTypeList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceValueTypes(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

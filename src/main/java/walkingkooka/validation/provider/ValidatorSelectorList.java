@@ -86,12 +86,15 @@ public final class ValidatorSelectorList extends AbstractList<ValidatorSelector>
     @Override
     public ValidatorSelectorList subList(final int from,
                                          final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceValidatorSelectors(
-                this.list.subList(
-                    from,
-                    to
+        return (ValidatorSelectorList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceValidatorSelectors(
+                    this.list.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
