@@ -25,7 +25,6 @@ import walkingkooka.validation.form.FormName;
 import walkingkooka.validation.form.provider.FormHandlerAliasSet;
 import walkingkooka.validation.form.provider.FormHandlerInfoSet;
 import walkingkooka.validation.form.provider.FormHandlerSelector;
-import walkingkooka.validation.provider.OptionalValidatorSelector;
 import walkingkooka.validation.provider.ValidatorAliasSet;
 import walkingkooka.validation.provider.ValidatorInfoSet;
 import walkingkooka.validation.provider.ValidatorSelector;
@@ -62,7 +61,6 @@ public final class ValidationStartup implements PublicStaticHelper {
         ValidatorSelectorList.EMPTY.concat(
             ValidatorSelector.parse("hello")
         );
-        OptionalValidatorSelector.EMPTY.value();
     }
 
     public static void init() {
