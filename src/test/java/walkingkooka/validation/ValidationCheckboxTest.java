@@ -23,7 +23,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.net.Url;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.time.LocalDate;
@@ -34,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ValidationCheckboxTest implements PublicClassTesting<ValidationCheckbox>,
     HashCodeEqualsDefinedTesting2<ValidationCheckbox>,
-    JsonNodeMarshallerTesting<ValidationCheckbox>,
+    JsonNodeMarshallerTesting2<ValidationCheckbox>,
     ToStringTesting {
 
     private final static Optional<Object> TRUE = Optional.of("true111");

@@ -26,7 +26,7 @@ import walkingkooka.net.email.EmailAddress;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValidationErrorListTest implements ImmutableListTesting<ValidationErrorList<TestValidationReference>, ValidationError<TestValidationReference>>,
     TreePrintableTesting,
     PublicClassTesting<ValidationErrorList<TestValidationReference>>,
-    JsonNodeMarshallerTesting<ValidationErrorList<TestValidationReference>> {
+    JsonNodeMarshallerTesting2<ValidationErrorList<TestValidationReference>> {
 
     private final static ValidationError<TestValidationReference> ERROR1 = ValidationError.with(
         new TestValidationReference("Error111")

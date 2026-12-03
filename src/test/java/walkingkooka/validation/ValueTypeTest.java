@@ -68,7 +68,7 @@ import walkingkooka.tree.json.JsonNull;
 import walkingkooka.tree.json.JsonNumber;
 import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonString;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 
@@ -92,7 +92,7 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     HasValueTypeTesting,
     HasContentTypeTesting,
     ComparableTesting2<ValueType>,
-    JsonNodeMarshallerTesting<ValueType>,
+    JsonNodeMarshallerTesting2<ValueType>,
     ParseStringTesting<Optional<ValueType>>,
     PredicateTesting2<ValueType, ValueType> {
 

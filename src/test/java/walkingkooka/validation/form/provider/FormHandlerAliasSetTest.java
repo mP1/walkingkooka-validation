@@ -23,7 +23,7 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.plugin.PluginAliasSetLikeTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -36,7 +36,7 @@ public final class FormHandlerAliasSetTest implements PluginAliasSetLikeTesting<
     FormHandlerAliasSet>,
     HashCodeEqualsDefinedTesting2<FormHandlerAliasSet>,
     ToStringTesting,
-    JsonNodeMarshallerTesting<FormHandlerAliasSet> {
+    JsonNodeMarshallerTesting2<FormHandlerAliasSet> {
 
     // name.............................................................................................................
 

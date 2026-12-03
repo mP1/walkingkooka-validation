@@ -29,7 +29,7 @@ import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
 import walkingkooka.validation.TestValidationReference;
@@ -46,7 +46,7 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
     ClassTesting<FormFieldList<TestValidationReference>>,
     HasOptionalValueTypeTesting,
     HasOptionalValidatorSelectorTesting,
-    JsonNodeMarshallerTesting<FormFieldList<TestValidationReference>>,
+    JsonNodeMarshallerTesting2<FormFieldList<TestValidationReference>>,
     ThrowableTesting {
 
     private final static FormField<TestValidationReference> FIELD1 = FormField.with(
