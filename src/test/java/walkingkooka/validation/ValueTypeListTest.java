@@ -25,7 +25,7 @@ import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -36,7 +36,7 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     HasTextTesting,
     HasValueTypeTesting,
     HasCsvStringListTsvStringListTesting2<ValueTypeList>,
-    JsonNodeMarshallerTesting<ValueTypeList> {
+    JsonNodeMarshallerTesting2<ValueTypeList> {
 
     @Test
     public void testFromStringLikeListWithNullFails() {
