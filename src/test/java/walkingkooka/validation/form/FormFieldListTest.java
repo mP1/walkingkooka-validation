@@ -24,8 +24,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.net.AbsoluteUrl;
 import walkingkooka.net.Url;
 import walkingkooka.net.email.EmailAddress;
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
@@ -44,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class FormFieldListTest implements ImmutableListTesting<FormFieldList<TestValidationReference>, FormField<TestValidationReference>>,
     TreePrintableTesting,
-    ClassTesting<FormFieldList<TestValidationReference>>,
+    PublicClassTesting<FormFieldList<TestValidationReference>>,
     HasOptionalValueTypeTesting,
     HasOptionalValidatorSelectorTesting,
     JsonNodeMarshallerUnmarshallerTesting<FormFieldList<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
@@ -326,15 +325,10 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
         );
     }
 
-    // ClassTesting.....................................................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<FormFieldList<TestValidationReference>> type() {
         return Cast.to(FormFieldList.class);
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }
