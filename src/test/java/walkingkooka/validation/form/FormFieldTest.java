@@ -28,8 +28,10 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.validation.HasOptionalValueTypeTesting;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.ValueType;
+import walkingkooka.validation.provider.HasOptionalValidatorSelectorTesting;
 import walkingkooka.validation.provider.ValidatorSelector;
 
 import java.util.Optional;
@@ -38,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormField<TestValidationReference>>,
+    HasOptionalValidatorSelectorTesting,
+    HasOptionalValueTypeTesting,
     JsonNodeMarshallerUnmarshallerTesting<FormField<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
 
@@ -47,25 +51,11 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     private final static String LABEL = "Label123";
     private final static String DIFFERENT_LABEL = "DifferentLabel456";
 
-    private final static Optional<ValueType> TYPE = Optional.of(
-        ValueType.TEXT
-    );
-    private final static Optional<ValueType> DIFFERENT_TYPE = Optional.of(
-        ValueType.BOOLEAN
-    );
-
     private final static Optional<Object> VALUE = Optional.of(
         Url.parse("https://example.com")
     );
     private final static Optional<Object> DIFFERENT_VALUE = Optional.of(
         Url.parse("https://example.com/different")
-    );
-
-    private final static Optional<ValidatorSelector> VALIDATOR = Optional.of(
-        ValidatorSelector.parse("hello-validator")
-    );
-    private final static Optional<ValidatorSelector> DIFFERENT_VALIDATOR = Optional.of(
-        ValidatorSelector.parse("different-validator")
     );
 
     // with.............................................................................................................
@@ -240,20 +230,20 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
         final FormField<TestValidationReference> field = this.createObject();
         assertSame(
             field,
-            field.setType(TYPE)
+            field.setType(OPTIONAL_VALUE_TYPE)
         );
     }
 
     @Test
     public void testSetTypeWithDifferent() {
         final FormField<TestValidationReference> field = this.createObject();
-        final FormField<TestValidationReference> different = field.setType(DIFFERENT_TYPE);
+        final FormField<TestValidationReference> different = field.setType(OPTIONAL_DIFFERENT_VALUE_TYPE);
 
         this.referenceAndCheck(different);
         this.labelAndCheck(different);
         this.typeAndCheck(
             different,
-            DIFFERENT_TYPE
+            OPTIONAL_DIFFERENT_VALUE_TYPE
         );
         this.valueAndCheck(different);
         this.validatorAndCheck(different);
@@ -262,7 +252,7 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     private void typeAndCheck(final FormField<TestValidationReference> field) {
         this.typeAndCheck(
             field,
-            TYPE
+            OPTIONAL_VALUE_TYPE
         );
     }
 
@@ -338,14 +328,14 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
         final FormField<TestValidationReference> field = this.createObject();
         assertSame(
             field,
-            field.setValidator(VALIDATOR)
+            field.setValidator(OPTIONAL_VALIDATOR_SELECTOR)
         );
     }
 
     @Test
     public void testSetValidatorWithDifferent() {
         final FormField<TestValidationReference> field = this.createObject();
-        final FormField<TestValidationReference> different = field.setValidator(DIFFERENT_VALIDATOR);
+        final FormField<TestValidationReference> different = field.setValidator(OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR);
 
         this.referenceAndCheck(different);
         this.labelAndCheck(different);
@@ -353,14 +343,14 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
         this.valueAndCheck(different);
         this.validatorAndCheck(
             different,
-            DIFFERENT_VALIDATOR
+            OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
         );
     }
 
     private void validatorAndCheck(final FormField<TestValidationReference> field) {
         this.validatorAndCheck(
             field,
-            VALIDATOR
+            OPTIONAL_VALIDATOR_SELECTOR
         );
     }
 
@@ -380,9 +370,9 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
             new FormField<>(
                 DIFFERENT_REFERENCE,
                 LABEL,
-                TYPE,
+                OPTIONAL_VALUE_TYPE,
                 VALUE,
-                VALIDATOR
+                OPTIONAL_VALIDATOR_SELECTOR
             )
         );
     }
@@ -393,9 +383,9 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
             new FormField<>(
                 REFERENCE,
                 DIFFERENT_LABEL,
-                TYPE,
+                OPTIONAL_VALUE_TYPE,
                 VALUE,
-                VALIDATOR
+                OPTIONAL_VALIDATOR_SELECTOR
             )
         );
     }
@@ -406,9 +396,9 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
             new FormField<>(
                 REFERENCE,
                 LABEL,
-                DIFFERENT_TYPE,
+                OPTIONAL_DIFFERENT_VALUE_TYPE,
                 VALUE,
-                VALIDATOR
+                OPTIONAL_VALIDATOR_SELECTOR
             )
         );
     }
@@ -419,9 +409,9 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
             new FormField<>(
                 REFERENCE,
                 LABEL,
-                TYPE,
+                OPTIONAL_VALUE_TYPE,
                 DIFFERENT_VALUE,
-                VALIDATOR
+                OPTIONAL_VALIDATOR_SELECTOR
             )
         );
     }
@@ -432,9 +422,9 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
             new FormField<>(
                 REFERENCE,
                 LABEL,
-                TYPE,
+                OPTIONAL_VALUE_TYPE,
                 VALUE,
-                DIFFERENT_VALIDATOR
+                OPTIONAL_DIFFERENT_VALIDATOR_SELECTOR
             )
         );
     }
@@ -444,9 +434,9 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
         return new FormField<>(
             REFERENCE,
             LABEL,
-            TYPE,
+            OPTIONAL_VALUE_TYPE,
             VALUE,
-            VALIDATOR
+            OPTIONAL_VALIDATOR_SELECTOR
         );
     }
 
@@ -480,7 +470,7 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
                 "    \"type\": \"absolute-url\",\n" +
                 "    \"value\": \"https://example.com\"\n" +
                 "  },\n" +
-                "  \"validator\": \"hello-validator\"\n" +
+                "  \"validator\": \"absolute-url\"\n" +
                 "}"
         );
     }
@@ -530,7 +520,7 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
                 "  value:\n" +
                 "    https://example.com (walkingkooka.net.AbsoluteUrl)\n" +
                 "  validator:\n" +
-                "    hello-validator\n"
+                "    absolute-url\n"
         );
     }
 
