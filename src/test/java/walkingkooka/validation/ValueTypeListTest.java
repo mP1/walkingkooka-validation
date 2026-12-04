@@ -300,6 +300,11 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     }
 
     @Override
+    public Class<ValueTypeList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

@@ -190,6 +190,11 @@ public final class ValidationCheckboxTest implements PublicClassTesting<Validati
     }
 
     @Override
+    public Class<ValidationCheckbox> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

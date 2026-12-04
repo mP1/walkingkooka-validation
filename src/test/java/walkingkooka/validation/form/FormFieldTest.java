@@ -22,6 +22,7 @@ import walkingkooka.Cast;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.InvalidTextLengthException;
 import walkingkooka.net.Url;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
@@ -43,6 +44,7 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     HasOptionalValidatorSelectorTesting,
     HasOptionalValueTypeTesting,
     JsonNodeMarshallerUnmarshallerTesting<FormField<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
+    PublicClassTesting<FormField<TestValidationReference>>,
     TreePrintableTesting {
 
     private final static TestValidationReference REFERENCE = new TestValidationReference("Hello");
@@ -487,6 +489,11 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     @Override
     public FormField<TestValidationReference> createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public Class<FormField<TestValidationReference>> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

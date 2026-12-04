@@ -165,6 +165,11 @@ public final class ValidationChoiceTest implements PublicClassTesting<Validation
     }
 
     @Override
+    public Class<ValidationChoice> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
