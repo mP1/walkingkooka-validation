@@ -29,6 +29,7 @@ import walkingkooka.naming.HasNameTesting;
 import walkingkooka.net.header.HasContentTypeTesting;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.ValidationError;
@@ -43,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class FormTest implements HateosResourceTesting2<Form<TestValidationReference>, FormName>,
+public final class FormTest implements HateosResourceTesting2<Form<TestValidationReference>, FormName, JsonNodeMarshallUnmarshallContext>,
     HasContentTypeTesting,
     HashCodeEqualsDefinedTesting2<Form<TestValidationReference>>,
     HasNameTesting,
@@ -514,6 +515,11 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     @Override
     public Form<TestValidationReference> createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // TreePrintable....................................................................................................

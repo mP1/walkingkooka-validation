@@ -23,7 +23,6 @@ import walkingkooka.ToStringTesting;
 import walkingkooka.collect.set.SortedSets;
 import walkingkooka.plugin.PluginAliasSetLikeTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -35,8 +34,7 @@ public final class ValidatorAliasSetTest implements PluginAliasSetLikeTesting<Va
     ValidatorAlias,
     ValidatorAliasSet>,
     HashCodeEqualsDefinedTesting2<ValidatorAliasSet>,
-    ToStringTesting,
-    JsonNodeMarshallerTesting2<ValidatorAliasSet> {
+    ToStringTesting {
 
     // name.............................................................................................................
 

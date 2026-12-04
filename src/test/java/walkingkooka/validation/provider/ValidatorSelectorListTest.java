@@ -25,7 +25,8 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -35,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValidatorSelectorListTest implements ImmutableListTesting<ValidatorSelectorList, ValidatorSelector>,
     HasCsvStringListTsvStringListTesting2<ValidatorSelectorList>,
     HasOptionalValidatorSelectorTesting,
-    JsonNodeMarshallerTesting2<ValidatorSelectorList>,
+    JsonNodeMarshallerUnmarshallerTesting<ValidatorSelectorList, JsonNodeMarshallUnmarshallContext>,
     HasTextTesting {
 
     // fromStringLikeList................................................................................................
@@ -320,6 +321,11 @@ public final class ValidatorSelectorListTest implements ImmutableListTesting<Val
     @Override
     public ValidatorSelectorList createJsonNodeMarshallingValue() {
         return this.createList();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
