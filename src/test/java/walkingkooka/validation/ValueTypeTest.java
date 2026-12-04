@@ -1640,6 +1640,11 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     }
 
     @Override
+    public Class<ValueType> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public ValueType unmarshall(final JsonNode from,
                                 final JsonNodeUnmarshallContext context) {
         return ValueType.unmarshall(

@@ -277,6 +277,11 @@ public final class ValidationErrorListTest implements ImmutableListTesting<Valid
     }
 
     @Override
+    public Class<ValidationErrorList<TestValidationReference>> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

@@ -443,6 +443,11 @@ public final class ValidationErrorTest implements HasTextTesting,
     }
 
     @Override
+    public Class<ValidationError<TestValidationReference>> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

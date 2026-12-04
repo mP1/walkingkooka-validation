@@ -260,6 +260,11 @@ public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceLi
     }
 
     @Override
+    public Class<ValidationChoiceList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

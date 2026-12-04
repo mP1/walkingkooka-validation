@@ -324,6 +324,11 @@ public final class ValidatorSelectorListTest implements ImmutableListTesting<Val
     }
 
     @Override
+    public Class<ValidatorSelectorList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
