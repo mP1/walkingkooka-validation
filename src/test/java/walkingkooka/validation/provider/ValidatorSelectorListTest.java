@@ -25,9 +25,13 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
 
@@ -36,6 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValidatorSelectorListTest implements ImmutableListTesting<ValidatorSelectorList, ValidatorSelector>,
     HasCsvStringListTsvStringListTesting2<ValidatorSelectorList>,
     HasOptionalValidatorSelectorTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<ValidatorSelectorList, JsonNodeMarshallContext>, ValidatorSelectorList, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<ValidatorSelectorList>,
     JsonNodeMarshallerUnmarshallerTesting<ValidatorSelectorList, JsonNodeMarshallUnmarshallContext>,
     HasTextTesting {
 
@@ -307,6 +313,12 @@ public final class ValidatorSelectorListTest implements ImmutableListTesting<Val
                 .concat(DIFFERENT_VALIDATOR_SELECTOR),
             "\"absolute-url,email-address\""
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<ValidatorSelectorList, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final ValidatorSelectorList validatorSelectorList,
+                final JsonNodeMarshallContext context) -> context.marshall(validatorSelectorList);
     }
 
     @Override

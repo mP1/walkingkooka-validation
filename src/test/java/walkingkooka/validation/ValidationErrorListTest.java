@@ -26,9 +26,13 @@ import walkingkooka.net.email.EmailAddress;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValidationErrorListTest implements ImmutableListTesting<ValidationErrorList<TestValidationReference>, ValidationError<TestValidationReference>>,
     TreePrintableTesting,
     PublicClassTesting<ValidationErrorList<TestValidationReference>>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<ValidationErrorList<TestValidationReference>, JsonNodeMarshallContext>, ValidationErrorList<TestValidationReference>, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<ValidationErrorList<TestValidationReference>>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationErrorList<TestValidationReference>, JsonNodeMarshallUnmarshallContext> {
 
     private final static ValidationError<TestValidationReference> ERROR1 = ValidationError.with(
@@ -260,6 +266,12 @@ public final class ValidationErrorListTest implements ImmutableListTesting<Valid
                 "  }\n" +
                 "]"
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<ValidationErrorList<TestValidationReference>, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final ValidationErrorList<TestValidationReference> validationErrorList,
+                final JsonNodeMarshallContext context) -> context.marshall(validationErrorList);
     }
 
     @Override
