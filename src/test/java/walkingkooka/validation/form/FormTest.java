@@ -29,8 +29,12 @@ import walkingkooka.naming.HasNameTesting;
 import walkingkooka.net.header.HasContentTypeTesting;
 import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.ValidationError;
 import walkingkooka.validation.ValidationErrorList;
@@ -48,6 +52,8 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     HasContentTypeTesting,
     HashCodeEqualsDefinedTesting2<Form<TestValidationReference>>,
     HasNameTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<Form<TestValidationReference>, JsonNodeMarshallContext>, Form<TestValidationReference>, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<Form<TestValidationReference>>,
     ToStringTesting,
     IteratorTesting {
 
@@ -465,7 +471,7 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     @Test
     public void testMarshallEmptyForm() {
         this.marshallAndCheck(
-            Form.with(NAME),
+            Form.<TestValidationReference>with(NAME),
             "{\"name\": \"name123\"}"
         );
     }
@@ -507,6 +513,12 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     }
 
     @Override
+    public JsonNodeMarshaller<Form<TestValidationReference>, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final Form<TestValidationReference> form,
+                final JsonNodeMarshallContext context) -> context.marshall(form);
+    }
+
+    @Override
     public Form<TestValidationReference> unmarshall(final JsonNode json,
                                                     final JsonNodeUnmarshallContext context) {
         return Form.unmarshall(json, context);
@@ -515,6 +527,11 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     @Override
     public Form<TestValidationReference> createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public Class<Form<TestValidationReference>> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

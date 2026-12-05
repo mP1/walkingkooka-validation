@@ -26,9 +26,13 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.ValueType;
@@ -43,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormField<TestValidationReference>>,
     HasOptionalValidatorSelectorTesting,
     HasOptionalValueTypeTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext>, FormField<TestValidationReference>, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<FormField<TestValidationReference>>,
     JsonNodeMarshallerUnmarshallerTesting<FormField<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<FormField<TestValidationReference>>,
     TreePrintableTesting {
@@ -475,6 +481,12 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
                 "  \"validator\": \"absolute-url\"\n" +
                 "}"
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final FormField<TestValidationReference> formField,
+                final JsonNodeMarshallContext context) -> context.marshall(formField);
     }
 
     @Override

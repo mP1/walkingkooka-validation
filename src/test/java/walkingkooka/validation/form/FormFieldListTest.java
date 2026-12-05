@@ -28,9 +28,13 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.ValueType;
@@ -46,6 +50,8 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
     PublicClassTesting<FormFieldList<TestValidationReference>>,
     HasOptionalValueTypeTesting,
     HasOptionalValidatorSelectorTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<FormFieldList<TestValidationReference>, JsonNodeMarshallContext>, FormFieldList<TestValidationReference>, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<FormFieldList<TestValidationReference>>,
     JsonNodeMarshallerUnmarshallerTesting<FormFieldList<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -271,6 +277,12 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
                 "  }\n" +
                 "]"
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<FormFieldList<TestValidationReference>, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final FormFieldList<TestValidationReference> formFieldList,
+                final JsonNodeMarshallContext context) -> context.marshall(formFieldList);
     }
 
     @Override
