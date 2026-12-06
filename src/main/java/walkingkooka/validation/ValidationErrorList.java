@@ -23,6 +23,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -35,7 +36,8 @@ import java.util.Objects;
  * This is particularly useful to marshall and unmarshall lists of validation errors to/from {@link JsonNode}.
  */
 public final class ValidationErrorList<T extends ValidationReference> extends AbstractList<ValidationError<T>>
-    implements ImmutableListDefaults<ValidationErrorList<T>, ValidationError<T>> {
+    implements ImmutableListDefaults<ValidationErrorList<T>, ValidationError<T>>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Factory that creates a new {@link ValidationErrorList} after taking a defensive copy.
@@ -116,7 +118,10 @@ public final class ValidationErrorList<T extends ValidationReference> extends Ab
             );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this);
     }
 
