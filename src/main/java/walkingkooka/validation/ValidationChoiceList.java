@@ -22,6 +22,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -35,6 +36,7 @@ import java.util.Optional;
  */
 public final class ValidationChoiceList extends AbstractList<ValidationChoice>
     implements ImmutableListDefaults<ValidationChoiceList, ValidationChoice>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     ValidationPromptValue {
 
     /**
@@ -111,7 +113,10 @@ public final class ValidationChoiceList extends AbstractList<ValidationChoice>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this.choices);
     }
 
