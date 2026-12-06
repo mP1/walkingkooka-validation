@@ -24,12 +24,12 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.text.HasTextTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -41,7 +41,7 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     HasValueTypeTesting,
     HasCsvStringListTsvStringListTesting2<ValueTypeList>,
     JsonNodeMarshallableTesting2<ValueTypeList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValueTypeList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValueTypeList, JsonNodeUnmarshallContext>, ValueTypeList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValueTypeList, JsonNodeMarshallUnmarshallContext> {
 
     @Test
@@ -296,12 +296,8 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     }
 
     @Override
-    public ValueTypeList unmarshall(final JsonNode jsonNode,
-                                    final JsonNodeUnmarshallContext context) {
-        return ValueTypeList.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<ValueTypeList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValueTypeList::unmarshall;
     }
 
     @Override

@@ -22,12 +22,12 @@ import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.net.Url;
 import walkingkooka.reflect.PublicClassTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.time.LocalDate;
@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValidationCheckboxTest implements PublicClassTesting<ValidationCheckbox>,
     HashCodeEqualsDefinedTesting2<ValidationCheckbox>,
     JsonNodeMarshallableTesting2<ValidationCheckbox, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValidationCheckbox>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidationCheckbox, JsonNodeUnmarshallContext>, ValidationCheckbox, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationCheckbox, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting {
 
@@ -186,12 +186,8 @@ public final class ValidationCheckboxTest implements PublicClassTesting<Validati
     }
 
     @Override
-    public ValidationCheckbox unmarshall(final JsonNode json,
-                                         final JsonNodeUnmarshallContext context) {
-        return ValidationCheckbox.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ValidationCheckbox, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidationCheckbox::unmarshall;
     }
 
     @Override

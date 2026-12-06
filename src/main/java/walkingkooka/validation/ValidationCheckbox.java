@@ -140,12 +140,15 @@ public final class ValidationCheckbox implements ValidationPromptValue,
 
     // json.............................................................................................................
 
-    static ValidationCheckbox unmarshall(final JsonNode node,
+    static ValidationCheckbox unmarshall(final JsonNode jsonNode,
                                          final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+        
         Object trueValue = null;
         Object falseValue = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case TRUE_PROPERTY_STRING:
@@ -155,7 +158,7 @@ public final class ValidationCheckbox implements ValidationPromptValue,
                     falseValue = context.unmarshallWithType(child);
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

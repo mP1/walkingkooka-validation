@@ -22,12 +22,12 @@ import walkingkooka.HasValueTesting;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.ToStringTesting;
 import walkingkooka.reflect.PublicClassTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
@@ -37,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValidationChoiceTest implements PublicClassTesting<ValidationChoice>,
     HashCodeEqualsDefinedTesting2<ValidationChoice>,
     JsonNodeMarshallableTesting2<ValidationChoice, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValidationChoice>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidationChoice, JsonNodeUnmarshallContext>, ValidationChoice, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationChoice, JsonNodeMarshallUnmarshallContext>,
     ToStringTesting,
     HasValueTesting {
@@ -161,12 +161,8 @@ public final class ValidationChoiceTest implements PublicClassTesting<Validation
     }
 
     @Override
-    public ValidationChoice unmarshall(final JsonNode json,
-                                       final JsonNodeUnmarshallContext context) {
-        return ValidationChoice.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ValidationChoice, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidationChoice::unmarshall;
     }
 
     @Override

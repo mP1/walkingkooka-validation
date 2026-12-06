@@ -25,12 +25,12 @@ import walkingkooka.net.Url;
 import walkingkooka.net.email.EmailAddress;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -43,7 +43,7 @@ public final class ValidationErrorListTest implements ImmutableListTesting<Valid
     TreePrintableTesting,
     PublicClassTesting<ValidationErrorList<TestValidationReference>>,
     JsonNodeMarshallableTesting2<ValidationErrorList<TestValidationReference>, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValidationErrorList<TestValidationReference>>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidationErrorList<TestValidationReference>, JsonNodeUnmarshallContext>, ValidationErrorList<TestValidationReference>, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationErrorList<TestValidationReference>, JsonNodeMarshallUnmarshallContext> {
 
     private final static ValidationError<TestValidationReference> ERROR1 = ValidationError.with(
@@ -273,12 +273,8 @@ public final class ValidationErrorListTest implements ImmutableListTesting<Valid
     }
 
     @Override
-    public ValidationErrorList<TestValidationReference> unmarshall(final JsonNode json,
-                                                                   final JsonNodeUnmarshallContext context) {
-        return ValidationErrorList.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ValidationErrorList<TestValidationReference>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidationErrorList::unmarshall;
     }
 
     @Override

@@ -18,8 +18,8 @@
 package walkingkooka.validation.form.provider;
 
 import walkingkooka.plugin.PluginNameTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 final public class FormHandlerNameTest implements PluginNameTesting<FormHandlerName> {
 
@@ -29,16 +29,12 @@ final public class FormHandlerNameTest implements PluginNameTesting<FormHandlerN
     }
 
     @Override
-    public Class<FormHandlerName> type() {
-        return FormHandlerName.class;
+    public JsonNodeUnmarshaller<FormHandlerName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FormHandlerName::unmarshall;
     }
 
     @Override
-    public FormHandlerName unmarshall(final JsonNode from,
-                                      final JsonNodeUnmarshallContext context) {
-        return FormHandlerName.unmarshall(
-            from,
-            context
-        );
+    public Class<FormHandlerName> type() {
+        return FormHandlerName.class;
     }
 }

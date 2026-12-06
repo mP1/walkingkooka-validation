@@ -31,6 +31,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.Validator;
 
+import java.util.Objects;
+
 /**
  * The {@link Name} of a {@link Validator}. Note comparator names are case-sensitive.
  */
@@ -125,9 +127,14 @@ final public class FormName implements PluginNameLike<FormName> {
 
     // Json.............................................................................................................
 
-    static FormName unmarshall(final JsonNode node,
+    static FormName unmarshall(final JsonNode jsonNode,
                                final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

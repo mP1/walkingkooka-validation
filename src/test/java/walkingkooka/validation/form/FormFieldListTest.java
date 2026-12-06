@@ -27,12 +27,12 @@ import walkingkooka.net.email.EmailAddress;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
 import walkingkooka.validation.TestValidationReference;
@@ -50,7 +50,7 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
     HasOptionalValueTypeTesting,
     HasOptionalValidatorSelectorTesting,
     JsonNodeMarshallableTesting2<FormFieldList<TestValidationReference>, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<FormFieldList<TestValidationReference>>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<FormFieldList<TestValidationReference>, JsonNodeUnmarshallContext>, FormFieldList<TestValidationReference>, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<FormFieldList<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -284,12 +284,8 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
     }
 
     @Override
-    public FormFieldList<TestValidationReference> unmarshall(final JsonNode json,
-                                                             final JsonNodeUnmarshallContext context) {
-        return FormFieldList.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<FormFieldList<TestValidationReference>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FormFieldList::unmarshall;
     }
 
     @Override

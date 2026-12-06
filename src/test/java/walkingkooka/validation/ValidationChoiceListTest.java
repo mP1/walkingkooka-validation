@@ -23,12 +23,12 @@ import walkingkooka.collect.list.ListTesting2;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.List;
@@ -41,7 +41,7 @@ public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceLi
     PublicClassTesting<ValidationChoiceList>,
     ImmutableListTesting<ValidationChoiceList, ValidationChoice>,
     JsonNodeMarshallableTesting2<ValidationChoiceList, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValidationChoiceList>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidationChoiceList, JsonNodeUnmarshallContext>, ValidationChoiceList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationChoiceList, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
 
@@ -256,12 +256,8 @@ public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceLi
     }
 
     @Override
-    public ValidationChoiceList unmarshall(final JsonNode jsonNode,
-                                           final JsonNodeUnmarshallContext context) {
-        return ValidationChoiceList.unmarshall(
-            jsonNode,
-            context
-        );
+    public JsonNodeUnmarshaller<ValidationChoiceList, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidationChoiceList::unmarshall;
     }
 
     @Override
