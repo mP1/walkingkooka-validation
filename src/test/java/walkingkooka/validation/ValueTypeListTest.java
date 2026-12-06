@@ -27,8 +27,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -41,7 +40,7 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     HasTextTesting,
     HasValueTypeTesting,
     HasCsvStringListTsvStringListTesting2<ValueTypeList>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<ValueTypeList, JsonNodeMarshallContext>, ValueTypeList, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<ValueTypeList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<ValueTypeList>,
     JsonNodeMarshallerUnmarshallerTesting<ValueTypeList, JsonNodeMarshallUnmarshallContext> {
 
@@ -292,9 +291,8 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     }
 
     @Override
-    public JsonNodeMarshaller<ValueTypeList, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final ValueTypeList valueTypeList,
-                final JsonNodeMarshallContext context) -> context.marshall(valueTypeList);
+    public ValueTypeList createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override

@@ -26,6 +26,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.AbstractList;
@@ -39,7 +40,8 @@ import java.util.stream.Collectors;
  */
 public final class ValueTypeList extends AbstractList<ValueType>
     implements ImmutableListDefaults<ValueTypeList, ValueType>,
-    HasCsvStringListTsvStringList {
+    HasCsvStringListTsvStringList,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public final static ValueTypeList EMPTY = new ValueTypeList(Lists.empty());
 
@@ -139,7 +141,10 @@ public final class ValueTypeList extends AbstractList<ValueType>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshall(this.csvStringList());
     }
 
