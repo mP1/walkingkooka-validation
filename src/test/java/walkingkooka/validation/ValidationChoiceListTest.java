@@ -26,8 +26,7 @@ import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
@@ -41,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceList, ValidationChoice>,
     PublicClassTesting<ValidationChoiceList>,
     ImmutableListTesting<ValidationChoiceList, ValidationChoice>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<ValidationChoiceList, JsonNodeMarshallContext>, ValidationChoiceList, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<ValidationChoiceList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<ValidationChoiceList>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationChoiceList, JsonNodeMarshallUnmarshallContext>,
     ThrowableTesting {
@@ -252,9 +251,8 @@ public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceLi
     }
 
     @Override
-    public JsonNodeMarshaller<ValidationChoiceList, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final ValidationChoiceList validationChoiceList,
-                final JsonNodeMarshallContext context) -> context.marshall(validationChoiceList);
+    public ValidationChoiceList createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
