@@ -27,8 +27,8 @@ import walkingkooka.plugin.ProviderContext;
 import walkingkooka.plugin.ProviderContexts;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.TestValidatorContext;
 import walkingkooka.validation.ValidationReference;
@@ -531,12 +531,8 @@ public final class ValidatorSelectorTest implements PluginSelectorLikeTesting<Va
     }
 
     @Override
-    public ValidatorSelector unmarshall(final JsonNode json,
-                                        final JsonNodeUnmarshallContext context) {
-        return ValidatorSelector.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ValidatorSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidatorSelector::unmarshall;
     }
 
     @Override

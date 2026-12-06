@@ -24,8 +24,8 @@ import walkingkooka.reflect.FieldAttributes;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.MethodAttributes;
 import walkingkooka.text.CaseKind;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.validation.Validators;
 
 import java.lang.reflect.Method;
@@ -73,13 +73,12 @@ final public class ValidatorNameTest implements PluginNameTesting<ValidatorName>
     }
 
     @Override
-    public Class<ValidatorName> type() {
-        return ValidatorName.class;
+    public JsonNodeUnmarshaller<ValidatorName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidatorName::unmarshall;
     }
 
     @Override
-    public ValidatorName unmarshall(final JsonNode from,
-                                    final JsonNodeUnmarshallContext context) {
-        return ValidatorName.unmarshall(from, context);
+    public Class<ValidatorName> type() {
+        return ValidatorName.class;
     }
 }

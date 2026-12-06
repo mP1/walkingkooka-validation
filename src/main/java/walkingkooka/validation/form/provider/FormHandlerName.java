@@ -136,9 +136,14 @@ final public class FormHandlerName implements PluginNameLike<FormHandlerName> {
 
     // Json.............................................................................................................
 
-    static FormHandlerName unmarshall(final JsonNode node,
+    static FormHandlerName unmarshall(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

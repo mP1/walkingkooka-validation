@@ -334,9 +334,14 @@ final public class ValidatorName implements PluginNameLike<ValidatorName> {
 
     // Json.............................................................................................................
 
-    static ValidatorName unmarshall(final JsonNode node,
+    static ValidatorName unmarshall(final JsonNode jsonNode,
                                     final JsonNodeUnmarshallContext context) {
-        return with(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return with(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

@@ -25,13 +25,13 @@ import walkingkooka.net.Url;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.TreePrintableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.HasOptionalValueTypeTesting;
 import walkingkooka.validation.TestValidationReference;
@@ -48,7 +48,7 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     HasOptionalValidatorSelectorTesting,
     HasOptionalValueTypeTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext>, FormField<TestValidationReference>, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<FormField<TestValidationReference>>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<FormField<TestValidationReference>, JsonNodeUnmarshallContext>, FormField<TestValidationReference>, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<FormField<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<FormField<TestValidationReference>>,
     TreePrintableTesting {
@@ -490,12 +490,8 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     }
 
     @Override
-    public FormField<TestValidationReference> unmarshall(final JsonNode json,
-                                                         final JsonNodeUnmarshallContext context) {
-        return FormField.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<FormField<TestValidationReference>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FormField::unmarshall;
     }
 
     @Override

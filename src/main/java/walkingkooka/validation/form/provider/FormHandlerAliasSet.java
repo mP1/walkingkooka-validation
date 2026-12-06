@@ -272,10 +272,13 @@ public final class FormHandlerAliasSet extends AbstractSet<FormHandlerAlias>
         );
     }
 
-    static FormHandlerAliasSet unmarshall(final JsonNode node,
+    static FormHandlerAliasSet unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 

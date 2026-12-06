@@ -31,6 +31,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
@@ -45,7 +46,7 @@ public final class ValidationErrorTest implements HasTextTesting,
     PublicClassTesting<ValidationError<TestValidationReference>>,
     TreePrintableTesting,
     JsonNodeMarshallableTesting2<ValidationError<TestValidationReference>, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValidationError<TestValidationReference>>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidationError<TestValidationReference>, JsonNodeUnmarshallContext>, ValidationError<TestValidationReference>, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValidationError<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     HasValueTesting {
 
@@ -439,12 +440,8 @@ public final class ValidationErrorTest implements HasTextTesting,
     }
 
     @Override
-    public ValidationError<TestValidationReference> unmarshall(final JsonNode json,
-                                                               final JsonNodeUnmarshallContext context) {
-        return ValidationError.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<ValidationError<TestValidationReference>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValidationError::unmarshall;
     }
 
     @Override

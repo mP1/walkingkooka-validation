@@ -251,15 +251,18 @@ public final class FormField<R extends ValidationReference> implements TreePrint
 
     final static JsonPropertyName VALIDATOR_PROPERTY = JsonPropertyName.with(VALIDATOR_PROPERTY_STRING);
 
-    static <R extends ValidationReference> FormField<R> unmarshall(final JsonNode node,
+    static <R extends ValidationReference> FormField<R> unmarshall(final JsonNode jsonNode,
                                                                    final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         R reference = null;
         String label = NO_LABEL;
         ValueType type = null;
         Object value = null;
         ValidatorSelector validator = null;
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case REFERENCE_PROPERTY_STRING:
@@ -287,7 +290,7 @@ public final class FormField<R extends ValidationReference> implements TreePrint
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

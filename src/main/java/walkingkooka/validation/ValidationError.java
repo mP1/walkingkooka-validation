@@ -194,13 +194,16 @@ public final class ValidationError<T extends ValidationReference> implements Has
 
     // json.............................................................................................................
 
-    static <T extends ValidationReference> ValidationError<T> unmarshall(final JsonNode node,
+    static <T extends ValidationReference> ValidationError<T> unmarshall(final JsonNode jsonNode,
                                                                          final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         T kind = null;
         String message = null;
         Object value = null;
 
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case REFERENCE_PROPERTY_STRING:
@@ -213,16 +216,16 @@ public final class ValidationError<T extends ValidationReference> implements Has
                     value = context.unmarshallWithType(child);
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == kind) {
-            JsonNodeUnmarshallContext.missingProperty(REFERENCE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(REFERENCE_PROPERTY, jsonNode);
         }
         if (null == message) {
-            JsonNodeUnmarshallContext.missingProperty(MESSAGE_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(MESSAGE_PROPERTY, jsonNode);
         }
 
         return new ValidationError<>(

@@ -27,8 +27,8 @@ import walkingkooka.plugin.ProviderContext;
 import walkingkooka.plugin.ProviderContexts;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.validation.TestValidationReference;
 import walkingkooka.validation.ValidationReference;
 import walkingkooka.validation.form.FakeFormHandler;
@@ -531,12 +531,8 @@ public final class FormHandlerSelectorTest implements PluginSelectorLikeTesting<
     }
 
     @Override
-    public FormHandlerSelector unmarshall(final JsonNode json,
-                                          final JsonNodeUnmarshallContext context) {
-        return FormHandlerSelector.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<FormHandlerSelector, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return FormHandlerSelector::unmarshall;
     }
 
     @Override

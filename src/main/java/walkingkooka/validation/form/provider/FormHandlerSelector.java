@@ -184,9 +184,14 @@ public final class FormHandlerSelector implements PluginSelectorLike<FormHandler
     /**
      * Factory that creates a {@link FormHandlerSelector} from a {@link JsonNode}.
      */
-    static FormHandlerSelector unmarshall(final JsonNode node,
+    static FormHandlerSelector unmarshall(final JsonNode jsonNode,
                                           final JsonNodeUnmarshallContext context) {
-        return parse(node.stringOrFail());
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parse(
+            jsonNode.stringOrFail()
+        );
     }
 
     private JsonNode marshall(final JsonNodeMarshallContext context) {

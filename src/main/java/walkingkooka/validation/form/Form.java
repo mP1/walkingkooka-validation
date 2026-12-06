@@ -264,14 +264,17 @@ public final class Form<T extends ValidationReference> implements HasContentType
 
     final static JsonPropertyName ERRORS_PROPERTY = JsonPropertyName.with(ERRORS_PROPERTY_STRING);
 
-    static <R extends ValidationReference> Form<R> unmarshall(final JsonNode node,
+    static <R extends ValidationReference> Form<R> unmarshall(final JsonNode jsonNode,
                                                               final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         FormName formName = null;
         Optional<FormHandlerSelector> handler = NO_HANDLER;
         FormFieldList<R> fields = FormFieldList.empty();
         ValidationErrorList<R> errors = ValidationErrorList.empty();
 
-        for (JsonNode child : node.objectOrFail().children()) {
+        for (JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case NAME_PROPERTY_STRING:
@@ -299,7 +302,7 @@ public final class Form<T extends ValidationReference> implements HasContentType
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }

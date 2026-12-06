@@ -74,6 +74,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.math.BigDecimal;
@@ -97,7 +98,7 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     HasContentTypeTesting,
     ComparableTesting2<ValueType>,
     JsonNodeMarshallableTesting2<ValueType, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<ValueType>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValueType, JsonNodeUnmarshallContext>, ValueType, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValueType, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<Optional<ValueType>>,
     PredicateTesting2<ValueType, ValueType> {
@@ -1645,6 +1646,11 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     }
 
     @Override
+    public JsonNodeUnmarshaller<ValueType, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return ValueType::unmarshall;
+    }
+
+    @Override
     public ValueType createJsonNodeMarshallingValue() {
         return ValueType.TEXT;
     }
@@ -1652,15 +1658,6 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     @Override
     public Class<ValueType> jsonNodeMarshallingValueType() {
         return this.type();
-    }
-
-    @Override
-    public ValueType unmarshall(final JsonNode from,
-                                final JsonNodeUnmarshallContext context) {
-        return ValueType.unmarshall(
-            from,
-            context
-        );
     }
 
     @Override

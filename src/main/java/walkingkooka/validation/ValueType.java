@@ -725,10 +725,14 @@ final public class ValueType implements Comparable<ValueType>,
 
     // Json.............................................................................................................
 
-    static ValueType unmarshall(final JsonNode node,
+    static ValueType unmarshall(final JsonNode jsonNode,
                                 final JsonNodeUnmarshallContext context) {
-        final String value = node.stringOrFail();
-        return parseOrFail(value);
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
+        return parseOrFail(
+            jsonNode.stringOrFail()
+        );
     }
 
     @Override

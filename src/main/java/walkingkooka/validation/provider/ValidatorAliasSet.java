@@ -271,10 +271,13 @@ public final class ValidatorAliasSet extends AbstractSet<ValidatorAlias>
         );
     }
 
-    static ValidatorAliasSet unmarshall(final JsonNode node,
+    static ValidatorAliasSet unmarshall(final JsonNode jsonNode,
                                         final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         return parse(
-            node.stringOrFail()
+            jsonNode.stringOrFail()
         );
     }
 
