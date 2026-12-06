@@ -70,8 +70,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonString;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
@@ -97,7 +96,7 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     HasValueTypeTesting,
     HasContentTypeTesting,
     ComparableTesting2<ValueType>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<ValueType, JsonNodeMarshallContext>, ValueType, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<ValueType, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<ValueType>,
     JsonNodeMarshallerUnmarshallerTesting<ValueType, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<Optional<ValueType>>,
@@ -1641,9 +1640,8 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     }
 
     @Override
-    public JsonNodeMarshaller<ValueType, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final ValueType valueType,
-                final JsonNodeMarshallContext context) -> context.marshall(valueType);
+    public ValueType createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
