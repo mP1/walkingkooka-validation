@@ -26,6 +26,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -35,6 +36,7 @@ import java.util.Optional;
  * A checkbox represents a value that can be checked or not checked, each with a different values.
  */
 public final class ValidationCheckbox implements ValidationPromptValue,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     UsesToStringBuilder,
     TreePrintable {
 
@@ -164,7 +166,10 @@ public final class ValidationCheckbox implements ValidationPromptValue,
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.object()
             .set(
                 TRUE_PROPERTY,
