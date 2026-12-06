@@ -102,6 +102,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonString;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.pointer.JsonPointer;
 import walkingkooka.tree.json.select.JsonSelector;
@@ -133,6 +134,7 @@ final public class ValueType implements Comparable<ValueType>,
     HasUrlFragment,
     HasValue<String>,
     HasValueType,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     Predicate<ValueType>,
     TreePrintable {
 
@@ -729,7 +731,10 @@ final public class ValueType implements Comparable<ValueType>,
         return parseOrFail(value);
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return JsonNode.string(this.text());
     }
 
