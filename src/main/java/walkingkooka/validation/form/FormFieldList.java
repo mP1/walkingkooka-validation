@@ -23,6 +23,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValidationReference;
 
@@ -37,7 +38,8 @@ import java.util.Objects;
  * Nothing happens if {@link FormField} have duplicate {@link ValidationReference}.
  */
 public final class FormFieldList<T extends ValidationReference> extends AbstractList<FormField<T>>
-    implements ImmutableListDefaults<FormFieldList<T>, FormField<T>> {
+    implements ImmutableListDefaults<FormFieldList<T>, FormField<T>>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Factory that creates a new {@link FormFieldList} after taking a defensive copy.
@@ -117,7 +119,10 @@ public final class FormFieldList<T extends ValidationReference> extends Abstract
             );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this);
     }
 
