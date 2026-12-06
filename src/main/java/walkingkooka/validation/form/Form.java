@@ -31,6 +31,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValidationError;
 import walkingkooka.validation.ValidationErrorList;
@@ -50,6 +51,7 @@ import java.util.Optional;
 public final class Form<T extends ValidationReference> implements HasContentType,
     HateosResource<FormName>,
     HasName<FormName>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable{
 
     /**
@@ -308,7 +310,10 @@ public final class Form<T extends ValidationReference> implements HasContentType
             .setErrors(errors);
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object()
             .set(NAME_PROPERTY, context.marshall(this.name));
 

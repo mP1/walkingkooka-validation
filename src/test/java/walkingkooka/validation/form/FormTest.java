@@ -31,8 +31,7 @@ import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import walkingkooka.validation.TestValidationReference;
@@ -52,7 +51,7 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     HasContentTypeTesting,
     HashCodeEqualsDefinedTesting2<Form<TestValidationReference>>,
     HasNameTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<Form<TestValidationReference>, JsonNodeMarshallContext>, Form<TestValidationReference>, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<Form<TestValidationReference>, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<Form<TestValidationReference>>,
     ToStringTesting,
     IteratorTesting {
@@ -513,9 +512,8 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     }
 
     @Override
-    public JsonNodeMarshaller<Form<TestValidationReference>, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final Form<TestValidationReference> form,
-                final JsonNodeMarshallContext context) -> context.marshall(form);
+    public Form<TestValidationReference> createJsonMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
