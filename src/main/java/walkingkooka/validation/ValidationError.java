@@ -29,6 +29,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -39,6 +40,7 @@ import java.util.Optional;
  */
 public final class ValidationError<T extends ValidationReference> implements HasValue<Optional<Object>>,
     HasText,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     UsesToStringBuilder,
     TreePrintable {
 
@@ -230,7 +232,10 @@ public final class ValidationError<T extends ValidationReference> implements Has
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object()
             .set(REFERENCE_PROPERTY, context.marshallWithType(this.reference))
             .set(MESSAGE_PROPERTY, this.message);
