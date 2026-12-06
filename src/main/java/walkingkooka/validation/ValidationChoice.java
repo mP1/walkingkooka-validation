@@ -29,6 +29,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -38,6 +39,7 @@ import java.util.Optional;
  * A single choice within a list of choices.
  */
 public final class ValidationChoice implements HasValue<Optional<Object>>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     UsesToStringBuilder,
     TreePrintable{
 
@@ -153,7 +155,10 @@ public final class ValidationChoice implements HasValue<Optional<Object>>,
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object()
             .set(
                 LABEL_PROPERTY,
