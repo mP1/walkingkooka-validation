@@ -181,7 +181,7 @@ public final class ValidationCheckboxTest implements PublicClassTesting<Validati
     }
 
     @Override
-    public ValidationCheckbox createJsonMarshallable() {
+    public ValidationCheckbox createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

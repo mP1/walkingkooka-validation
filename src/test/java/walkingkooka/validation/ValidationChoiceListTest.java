@@ -251,7 +251,7 @@ public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceLi
     }
 
     @Override
-    public ValidationChoiceList createJsonMarshallable() {
+    public ValidationChoiceList createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

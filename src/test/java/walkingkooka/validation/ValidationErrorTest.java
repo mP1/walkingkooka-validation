@@ -435,7 +435,7 @@ public final class ValidationErrorTest implements HasTextTesting,
     }
 
     @Override
-    public ValidationError<TestValidationReference> createJsonMarshallable() {
+    public ValidationError<TestValidationReference> createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
