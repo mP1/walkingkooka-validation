@@ -27,8 +27,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -47,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormField<TestValidationReference>>,
     HasOptionalValidatorSelectorTesting,
     HasOptionalValueTypeTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext>, FormField<TestValidationReference>, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<FormField<TestValidationReference>, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<FormField<TestValidationReference>, JsonNodeUnmarshallContext>, FormField<TestValidationReference>, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<FormField<TestValidationReference>, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<FormField<TestValidationReference>>,
@@ -484,9 +483,8 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     }
 
     @Override
-    public JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final FormField<TestValidationReference> formField,
-                final JsonNodeMarshallContext context) -> context.marshall(formField);
+    public FormField<TestValidationReference> createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
