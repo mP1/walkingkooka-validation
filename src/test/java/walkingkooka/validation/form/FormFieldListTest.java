@@ -279,7 +279,7 @@ public final class FormFieldListTest implements ImmutableListTesting<FormFieldLi
     }
 
     @Override
-    public FormFieldList<TestValidationReference> createJsonMarshallable() {
+    public FormFieldList<TestValidationReference> createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

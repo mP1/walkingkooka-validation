@@ -512,7 +512,7 @@ public final class FormTest implements HateosResourceTesting2<Form<TestValidatio
     }
 
     @Override
-    public Form<TestValidationReference> createJsonMarshallable() {
+    public Form<TestValidationReference> createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

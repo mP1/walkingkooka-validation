@@ -315,7 +315,7 @@ public final class ValidatorSelectorListTest implements ImmutableListTesting<Val
     }
 
     @Override
-    public ValidatorSelectorList createJsonMarshallable() {
+    public ValidatorSelectorList createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

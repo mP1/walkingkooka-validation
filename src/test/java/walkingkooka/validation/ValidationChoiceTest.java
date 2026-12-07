@@ -156,7 +156,7 @@ public final class ValidationChoiceTest implements PublicClassTesting<Validation
     }
 
     @Override
-    public ValidationChoice createJsonMarshallable() {
+    public ValidationChoice createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

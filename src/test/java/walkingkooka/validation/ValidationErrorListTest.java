@@ -268,7 +268,7 @@ public final class ValidationErrorListTest implements ImmutableListTesting<Valid
     }
 
     @Override
-    public ValidationErrorList<TestValidationReference> createJsonMarshallable() {
+    public ValidationErrorList<TestValidationReference> createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 

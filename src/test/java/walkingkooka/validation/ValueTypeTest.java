@@ -1641,7 +1641,7 @@ final public class ValueTypeTest implements PublicClassTesting<ValueType>,
     }
 
     @Override
-    public ValueType createJsonMarshallable() {
+    public ValueType createJsonNodeMarshallable() {
         return this.createJsonNodeMarshallingValue();
     }
 
