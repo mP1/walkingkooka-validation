@@ -484,7 +484,7 @@ public final class FormFieldTest implements HashCodeEqualsDefinedTesting2<FormFi
     }
 
     @Override
-    public JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<FormField<TestValidationReference>, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final FormField<TestValidationReference> formField,
                 final JsonNodeMarshallContext context) -> context.marshall(formField);
     }
