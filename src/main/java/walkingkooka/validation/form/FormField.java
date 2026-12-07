@@ -27,6 +27,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.validation.ValidationReference;
 import walkingkooka.validation.ValueType;
@@ -39,7 +40,8 @@ import java.util.Optional;
  * A FormField has a few properties that are a mixture of forms and validation along with visual clues such as a human
  * friendly label.
  */
-public final class FormField<R extends ValidationReference> implements TreePrintable {
+public final class FormField<R extends ValidationReference> implements JsonNodeMarshallable<JsonNodeMarshallContext>,
+    TreePrintable {
 
     public static <R extends ValidationReference> FormField<R> with(final R reference) {
         Objects.requireNonNull(reference, "reference");
@@ -302,7 +304,10 @@ public final class FormField<R extends ValidationReference> implements TreePrint
             .setValidator(Optional.ofNullable(validator));
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject object = JsonNode.object()
             .set(REFERENCE_PROPERTY, context.marshallWithType(this.reference));
 
