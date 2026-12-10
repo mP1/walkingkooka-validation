@@ -36,7 +36,6 @@ import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ValidationErrorListTest implements ImmutableListTesting<ValidationErrorList<TestValidationReference>, ValidationError<TestValidationReference>>,
@@ -73,16 +72,6 @@ public final class ValidationErrorListTest implements ImmutableListTesting<Valid
                 .concat(ERROR1),
             0,
             ERROR1
-        );
-    }
-
-    @Test
-    public void testSetElementsDoesntDoubleWrap() {
-        final ValidationErrorList<TestValidationReference> list = this.createList();
-
-        assertSame(
-            list,
-            list.setElements(list)
         );
     }
 

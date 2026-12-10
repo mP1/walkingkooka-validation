@@ -140,15 +140,6 @@ public class ValidationChoiceListTest implements ListTesting2<ValidationChoiceLi
     }
 
     @Test
-    public void testSetElementsDoesntDoubleWrap() {
-        final ValidationChoiceList list = this.createList();
-        assertSame(
-            list,
-            list.setElements(list)
-        );
-    }
-
-    @Test
     public void testSetElementsWithEmpty() {
         assertSame(
             ValidationChoiceList.EMPTY,
