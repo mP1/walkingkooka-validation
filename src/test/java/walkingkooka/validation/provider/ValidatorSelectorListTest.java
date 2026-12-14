@@ -19,7 +19,7 @@ package walkingkooka.validation.provider;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringList;
@@ -37,7 +37,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ValidatorSelectorListTest implements ImmutableListTesting<ValidatorSelectorList, ValidatorSelector>,
-    HasCsvStringListTsvStringListTesting2<ValidatorSelectorList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<ValidatorSelectorList>,
     HasOptionalValidatorSelectorTesting,
     JsonNodeMarshallableTesting2<ValidatorSelectorList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidatorSelectorList, JsonNodeUnmarshallContext>, ValidatorSelectorList, JsonNodeUnmarshallContext>,

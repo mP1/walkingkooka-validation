@@ -18,7 +18,7 @@
 package walkingkooka.validation;
 
 import org.junit.jupiter.api.Test;
-import walkingkooka.collect.list.HasCsvStringListTsvStringListTesting2;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2;
 import walkingkooka.collect.list.ImmutableListTesting;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeList, ValueType>,
     HasTextTesting,
     HasValueTypeTesting,
-    HasCsvStringListTsvStringListTesting2<ValueTypeList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<ValueTypeList>,
     JsonNodeMarshallableTesting2<ValueTypeList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValueTypeList, JsonNodeUnmarshallContext>, ValueTypeList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValueTypeList, JsonNodeMarshallUnmarshallContext> {
