@@ -213,7 +213,7 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
     }
 
     @Override
-    public ValueTypeList createHasCsvStringListTsvStringList() {
+    public ValueTypeList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 

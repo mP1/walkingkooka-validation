@@ -299,7 +299,7 @@ public final class ValidatorSelectorListTest implements ImmutableListTesting<Val
     }
 
     @Override
-    public ValidatorSelectorList createHasCsvStringListTsvStringList() {
+    public ValidatorSelectorList createHasCsvStringListPipeStringListSemiColonStringListTsvStringList() {
         return this.createList();
     }
 
