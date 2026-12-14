@@ -18,7 +18,7 @@
 package walkingkooka.validation;
 
 import walkingkooka.collect.list.CsvStringList;
-import walkingkooka.collect.list.HasCsvStringListTsvStringList;
+import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.StringLikeList;
@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  */
 public final class ValueTypeList extends AbstractList<ValueType>
     implements ImmutableListDefaults<ValueTypeList, ValueType>,
-    HasCsvStringListTsvStringList,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public final static ValueTypeList EMPTY = new ValueTypeList(Lists.empty());
