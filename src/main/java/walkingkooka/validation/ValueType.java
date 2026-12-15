@@ -23,6 +23,7 @@ import walkingkooka.HasValue;
 import walkingkooka.InvalidTextLengthException;
 import walkingkooka.collect.list.BooleanList;
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.collect.list.StringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
@@ -230,6 +231,7 @@ final public class ValueType implements Comparable<ValueType>,
         CSV = register("list/Csv", CsvStringList.class);
         ERROR_LIST = register("list/ErrorList", ValidationErrorList.class);
         NUMBER_LIST = register("list/NumberList", NumberList.class);
+        PIPE_STRING_LIST = register("list/PipeStringList", PipeStringList.class);
         STRING_LIST = register("list/StringList", StringList.class);
         TIME_LIST = register("list/TimeList", LocalTimeList.class);
         TSV = register("list/Tsv", TsvStringList.class);
@@ -574,6 +576,8 @@ final public class ValueType implements Comparable<ValueType>,
     public final static ValueType NUMBER_LIST;
 
     public final static ValueType PATH;
+
+    public final static ValueType PIPE_STRING_LIST;
 
     public final static ValueType PROPERTIES;
 
