@@ -18,6 +18,8 @@
 package walkingkooka.validation.provider;
 
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
@@ -114,19 +116,21 @@ public final class ValidatorSelectorList extends AbstractList<ValidatorSelector>
 
     private final List<ValidatorSelector> list;
 
-    // HasCsvString.....................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
-    /**
-     * Returns a {@link CsvStringList}, with each value a single {@link ValidatorSelector} after converting to CSV.
-     */
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this.list,
-            (final ValidatorSelector validatorSelector) -> null != validatorSelector ?
-                validatorSelector.text() :
-                ""
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final ValidatorSelector validatorSelector) -> null != validatorSelector ?
+                            validatorSelector.text() :
+                            ""
+                    ).collect(Collectors.toList())
+            );
     }
 
     // json.............................................................................................................

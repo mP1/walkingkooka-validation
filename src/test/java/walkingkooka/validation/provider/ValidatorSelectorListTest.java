@@ -278,6 +278,70 @@ public final class ValidatorSelectorListTest implements ImmutableListTesting<Val
         );
     }
 
+    // HasPipeStringList...............................................................................................
+
+    @Test
+    public void testPipeStringListWithEmpty() {
+        this.pipeStringListAndCheck(
+            ValidatorSelectorList.EMPTY,
+            ""
+        );
+    }
+
+    @Test
+    public void testPipeStringListWithNotEmpty() {
+        this.pipeStringListAndCheck(
+            ValidatorSelectorList.EMPTY.concat(VALIDATOR_SELECTOR)
+                .concat(DIFFERENT_VALIDATOR_SELECTOR),
+            "\"absolute-url\"|" +
+                "\"email-address\""
+        );
+    }
+
+    @Test
+    public void testPipeStringListWithNotEmptyListIncludesNull() {
+        this.pipeStringListAndCheck(
+            ValidatorSelectorList.EMPTY.concat(VALIDATOR_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_VALIDATOR_SELECTOR),
+            "\"absolute-url\"|" +
+                "|" +
+                "\"email-address\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringListWithEmpty() {
+        this.semiColonStringListAndCheck(
+            ValidatorSelectorList.EMPTY,
+            ""
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListWithNotEmpty() {
+        this.semiColonStringListAndCheck(
+            ValidatorSelectorList.EMPTY.concat(VALIDATOR_SELECTOR)
+                .concat(DIFFERENT_VALIDATOR_SELECTOR),
+            "\"absolute-url\";" +
+                "\"email-address\""
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListWithNotEmptyListIncludesNull() {
+        this.semiColonStringListAndCheck(
+            ValidatorSelectorList.EMPTY.concat(VALIDATOR_SELECTOR)
+                .concat(null)
+                .concat(DIFFERENT_VALIDATOR_SELECTOR),
+            "\"absolute-url\";" +
+                ";" +
+                "\"email-address\""
+        );
+    }
+    
     // HasTsvStringList.................................................................................................
 
     @Test
