@@ -265,6 +265,54 @@ public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeLi
         );
     }
 
+    // HasPipeStringList................................................................................................
+
+    @Test
+    public void testPipeStringList() {
+        this.pipeStringListAndCheck(
+            ValueTypeList.EMPTY.concat(VALUE_TYPE)
+                .concat(DIFFERENT_VALUE_TYPE),
+            "\"text/Text\"|" +
+                "\"number/Number\""
+        );
+    }
+
+    @Test
+    public void testPipeStringListWithNull() {
+        this.pipeStringListAndCheck(
+            ValueTypeList.EMPTY.concat(VALUE_TYPE)
+                .concat(null)
+                .concat(DIFFERENT_VALUE_TYPE),
+            "\"text/Text\"|" +
+                "\"\"|" +
+                "\"number/Number\""
+        );
+    }
+
+    // HasSemiColonStringList...........................................................................................
+
+    @Test
+    public void testSemiColonStringList() {
+        this.semiColonStringListAndCheck(
+            ValueTypeList.EMPTY.concat(VALUE_TYPE)
+                .concat(DIFFERENT_VALUE_TYPE),
+            "\"text/Text\";" +
+                "\"number/Number\""
+        );
+    }
+
+    @Test
+    public void testSemiColonStringListWithNull() {
+        this.semiColonStringListAndCheck(
+            ValueTypeList.EMPTY.concat(VALUE_TYPE)
+                .concat(null)
+                .concat(DIFFERENT_VALUE_TYPE),
+            "\"text/Text\";" +
+                "\"\";" +
+                "\"number/Number\""
+        );
+    }
+
     // HasTsvStringList.................................................................................................
 
     @Test

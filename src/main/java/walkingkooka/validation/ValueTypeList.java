@@ -18,6 +18,8 @@
 package walkingkooka.validation;
 
 import walkingkooka.collect.list.CsvStringList;
+import walkingkooka.collect.list.DelimiterSeparatedValuesKind;
+import walkingkooka.collect.list.DelimiterStringList;
 import walkingkooka.collect.list.HasCsvStringListPipeStringListSemiColonStringListTsvStringList;
 import walkingkooka.collect.list.ImmutableListDefaults;
 import walkingkooka.collect.list.Lists;
@@ -118,16 +120,21 @@ public final class ValueTypeList extends AbstractList<ValueType>
 
     private final List<ValueType> list;
 
-    // HasCsvStringList.................................................................................................
+    // HasCsvStringListPipeStringListSemiColonStringListTsvStringList...................................................
 
     @Override
-    public CsvStringList csvStringList() {
-        return CsvStringList.makeCsvStringList(
-            this.list,
-            (final ValueType valueType) -> null == valueType ?
-                "" :
-                valueType.toString()
-        );
+    public <T extends DelimiterStringList> T toDelimiterStringList(final DelimiterSeparatedValuesKind<T> delimiterSeparatedValuesKind) {
+        Objects.requireNonNull(delimiterSeparatedValuesKind, "delimiterSeparatedValuesKind");
+
+        return (T) delimiterSeparatedValuesKind.empty()
+            .setElements(
+                this.stream()
+                    .map(
+                        (final ValueType valueType) -> null == valueType ?
+                            "" :
+                            valueType.toString()
+                    ).collect(Collectors.toList())
+            );
     }
 
     // json.............................................................................................................
