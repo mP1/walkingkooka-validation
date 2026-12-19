@@ -37,7 +37,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ValidatorSelectorListTest implements ImmutableListTesting<ValidatorSelectorList, ValidatorSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<ValidatorSelectorList>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<ValidatorSelectorList, ValidatorSelector>,
     HasOptionalValidatorSelectorTesting,
     JsonNodeMarshallableTesting2<ValidatorSelectorList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValidatorSelectorList, JsonNodeUnmarshallContext>, ValidatorSelectorList, JsonNodeUnmarshallContext>,
