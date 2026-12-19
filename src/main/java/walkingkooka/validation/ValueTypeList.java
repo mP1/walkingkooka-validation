@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  */
 public final class ValueTypeList extends AbstractList<ValueType>
     implements ImmutableListDefaults<ValueTypeList, ValueType>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<ValueType>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public final static ValueTypeList EMPTY = new ValueTypeList(Lists.empty());

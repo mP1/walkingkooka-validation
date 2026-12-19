@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class ValueTypeListTest implements ImmutableListTesting<ValueTypeList, ValueType>,
     HasTextTesting,
     HasValueTypeTesting,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<ValueTypeList, ValueType>,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringListTesting2<ValueTypeList>,
     JsonNodeMarshallableTesting2<ValueTypeList, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<ValueTypeList, JsonNodeUnmarshallContext>, ValueTypeList, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<ValueTypeList, JsonNodeMarshallUnmarshallContext> {

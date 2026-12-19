@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  */
 public final class ValidatorSelectorList extends AbstractList<ValidatorSelector>
     implements ImmutableListDefaults<ValidatorSelectorList, ValidatorSelector>,
-    HasCsvStringListPipeStringListSemiColonStringListTsvStringList<ValidatorSelector> ,
+    HasCsvStringListPipeStringListSemiColonStringListTsvStringList,
     JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     public static ValidatorSelectorList fromStringLikeList(final StringLikeList stringLikeList) {
